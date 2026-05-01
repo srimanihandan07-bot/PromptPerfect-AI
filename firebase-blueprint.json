@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A chat session between a user and the AI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user who owns this conversation." },
+        "title": { "type": "string", "description": "A short summary or title of the conversation." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A single message within a conversation.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["user", "assistant", "system"] },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "content", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Stores user-specific settings and aggregate data.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "lastActive": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "conversations": {
+      "schema": "Conversation",
+      "description": "Main collection for chat sessions."
+    },
+    "conversations/{conversationId}/messages": {
+      "schema": "Message",
+      "description": "Subcollection for messages within a session."
+    },
+    "users": {
+      "schema": "UserProfile",
+      "description": "User profiles."
+    }
+  }
+}
